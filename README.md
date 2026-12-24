@@ -73,7 +73,9 @@ docker exec postgres-central psql -U postgres -c "SELECT version();"
 cd /caminho/da/pasta/db
 
 # Baixar a imagem e iniciar
-docker-compose -f docker-compose.postgres.yml up -d
+cp .env.example .env   # edite TODAS as senhas no .env antes de subir
+docker compose -f docker-compose.postgres.yml up -d
+./setup.sh             # cria bancos/usuários lendo as senhas do .env
 
 # Verificar se está rodando
 docker ps | grep postgres-central
@@ -91,13 +93,15 @@ docker exec -it postgres-central psql -U joannegton -d postgres
 
 ```bash
 # Parar container anterior
-docker-compose -f docker-compose.postgres.yml down
+docker compose -f docker-compose.postgres.yml down
 
 # Remover volumes se quiser resetar dados
-docker-compose -f docker-compose.postgres.yml down -v
+docker compose -f docker-compose.postgres.yml down -v
 
 # Iniciar novamente
-docker-compose -f docker-compose.postgres.yml up -d
+cp .env.example .env   # edite TODAS as senhas no .env antes de subir
+docker compose -f docker-compose.postgres.yml up -d
+./setup.sh             # cria bancos/usuários lendo as senhas do .env
 ```
 
 **❌ "Arquivo config não encontrado"**

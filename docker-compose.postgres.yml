@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   postgres:
     image: postgres:16-alpine
@@ -29,8 +27,6 @@ services:
       # WAL Archive (útil para backups PITR no futuro)
       - postgres_wal:/var/lib/postgresql/wal_archive
 
-      # Logs
-      - ./logs:/var/lib/postgresql/data/pgdata/log
 
       # Configurações customizadas
       - ./postgres.conf:/etc/postgresql/postgresql.conf:ro

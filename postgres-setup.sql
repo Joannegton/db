@@ -2,7 +2,9 @@
 -- PostgreSQL Setup - Banco Centralizado com Usuários e Permissões
 -- ============================================================================
 -- Execute este script como SUPERUSER (postgres)
--- psql -U postgres -d postgres -f postgres-setup.sql
+-- Senhas vêm do .env (nunca hardcode). Uso recomendado: ./setup.sh
+-- Manual: set -a; source .env; set +a
+--   psql -U "$DB_POSTGRES_USER" -d postgres -v AUTH_DB_PASSWORD="$AUTH_DB_PASSWORD" -v BOT_DB_PASSWORD="$BOT_DB_PASSWORD" -v BELEZE_DB_PASSWORD="$BELEZE_DB_PASSWORD" -f postgres-setup.sql
 -- ============================================================================
 
 -- ===========================================
@@ -15,9 +17,9 @@ DROP ROLE IF EXISTS bot_financas_app;
 DROP ROLE IF EXISTS beleze_app;
 
 -- Criar usuários com segurança
-CREATE ROLE auth_app WITH LOGIN PASSWORD 'aB7kQxM9wL2pRsT4vU5zY8nJ3cD6eF1hG';
-CREATE ROLE bot_financas_app WITH LOGIN PASSWORD 'mN4oP7qR8sT9uV2wX3yZ5aB6cD9eF1gH';
-CREATE ROLE beleze_app WITH LOGIN PASSWORD 'Kp9sV3xQ7mW2rT5yB8nJ4cL6dF1hG0zA';
+CREATE ROLE auth_app WITH LOGIN PASSWORD :'AUTH_DB_PASSWORD';
+CREATE ROLE bot_financas_app WITH LOGIN PASSWORD :'BOT_DB_PASSWORD';
+CREATE ROLE beleze_app WITH LOGIN PASSWORD :'BELEZE_DB_PASSWORD';
 
 -- Configurar parâmetros padrão para os usuários
 ALTER ROLE auth_app SET statement_timeout = '30s';
